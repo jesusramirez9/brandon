@@ -1,0 +1,14 @@
+{
+    "excludes": [
+        "OK",
+        "CSV (.csv)",
+        "Excel (.xlsx)",
+        "ID",
+        "Nova",
+        "Avatar",
+        "filter",
+        "portfolio",
+        "region",
+        "status"
+    ]
+}
