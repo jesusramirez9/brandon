@@ -1,0 +1,12 @@
+Coloca aquí los archivos de la landing:
+
+video-1.mp4 … video-4.mp4  Videos verticales 9:16 (H.264, 720p). video-1 sin audio (hero).
+img-a.jpeg                 Afiche "CONTRATOS" (1230x1278) — también se usa para Open Graph.
+img-b/c/d/e.jpeg           Fotos verticales de la orquesta (900x1600) — posters de videos.
+img-f.jpeg                 Brandon sentado en el campo (1080x1248).
+img-g.jpeg                 Afiche "Todos los viernes LIVE TikTok 4PM" (1210x1599).
+trepstom.svg               (Opcional) Logo del auspiciador; o súbelo desde /admin/ajustes.
+
+Compresión sugerida con ffmpeg:
+  ffmpeg -i original.mp4 -vf "scale=720:-2" -c:v libx264 -crf 26 -preset slow -an -movflags +faststart video-1.mp4
+  ffmpeg -i original.mp4 -vf "scale=720:-2" -c:v libx264 -crf 26 -preset slow -c:a aac -b:a 96k -movflags +faststart video-2.mp4
