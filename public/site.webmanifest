@@ -1,0 +1,13 @@
+{
+    "name": "Brandon Moreno · Contratos de cumbia en vivo",
+    "short_name": "Brandon Moreno",
+    "lang": "es-PE",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0d0912",
+    "theme_color": "#0d0912",
+    "icons": [
+        { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    ]
+}

@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../app/Livewire';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/livewire/src/Features/SupportPagination/views/*.blade.php';
+
+@theme {
+    --color-ink: #0d0912; /* fondo principal */
+    --color-panel: #140e1c; /* tarjetas */
+    --color-muted: #a89bb6; /* texto secundario */
+    --color-soft: #c9bfd4; /* párrafos */
+    --color-gold: oklch(0.84 0.15 85); /* acento principal / CTAs */
+    --color-violet: oklch(0.72 0.2 300); /* acento secundario */
+    --color-wa: #25d366; /* WhatsApp */
+    --color-danger: #ff7a9a; /* errores de formulario */
+    --color-sidebar: #100b17; /* panel administrativo */
+
+    --font-display: 'Anton', sans-serif; /* títulos en MAYÚSCULAS */
+    --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif; /* textos */
+
+    --breakpoint-admin: 51.25rem; /* 820px: sidebar del panel */
+
+    --animate-wa-pulse: wa-pulse 2.2s infinite;
+
+    @keyframes wa-pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);
+        }
+        70% {
+            box-shadow: 0 0 0 18px rgb(37 211 102 / 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgb(37 211 102 / 0);
+        }
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-ink font-sans text-white antialiased;
+    }
+
+    section[id],
+    [id].scroll-target {
+        scroll-margin-top: 80px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    ::selection {
+        background: var(--color-gold);
+        color: #1a1020;
+    }
+
+    input[type='date']::-webkit-calendar-picker-indicator {
+        filter: invert(1) opacity(0.6);
+    }
+
+    details > summary::-webkit-details-marker {
+        display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+}
+
+@layer components {
+    /* Contenedor: máx. 1200px, 16px móvil / 48px desktop */
+    .container-site {
+        @apply mx-auto w-full max-w-[1296px] px-4 lg:px-12;
+    }
+
+    .section-title {
+        @apply font-display uppercase leading-[.95];
+        font-size: clamp(44px, 6vw, 76px);
+    }
+
+    .eyebrow {
+        @apply text-[13px] font-bold uppercase tracking-[.18em];
+    }
+
+    .card {
+        @apply rounded-[18px] border border-white/10 bg-panel;
+    }
+
+    .btn {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-gold {
+        @apply bg-gold text-[#1a1020] hover:brightness-110;
+    }
+
+    .btn-wa {
+        @apply bg-wa text-[#06240f] hover:brightness-110;
+    }
+
+    .btn-white {
+        @apply bg-white text-[#1a1020] hover:bg-gold;
+    }
+
+    .btn-outline {
+        @apply border border-white/70 text-white hover:border-gold hover:text-gold;
+    }
+
+    .field {
+        @apply block min-h-12 w-full rounded-xl border border-white/15 bg-white/[.04] px-4 py-3 text-[15px] text-white placeholder:text-muted/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30;
+    }
+
+    .field-error {
+        @apply border-danger focus:border-danger focus:ring-danger/30;
+    }
+
+    .label {
+        @apply mb-1.5 block text-[13px] font-semibold text-soft;
+    }
+
+    .error-text {
+        @apply mt-1.5 text-[13px] text-danger;
+    }
+}
